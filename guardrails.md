@@ -1,0 +1,5 @@
+# Key Architectural Guardrails
+* OPSEC Scrubbing Middleware: Before any user-generated text (community posts, task notes, profile bios) hits storage, a regex + lightweight NER classifier scans and rejects payloads containing military unit designators, ship names, deployment dates, or exact street addresses.
+* Coarse Geospatial Bucketing: Location filtering maps user input to broad Administrative Regions or 3-digit Postal Prefixes (postal_zone) on the client side. 
+* Exact coordinates or street addresses are never transmitted to backend servers.Client-Side Envelope Encryption for Household Data: Shared calendars and relocation checklists are encrypted using a household-specific symmetric key (DEK), ensuring platform administrators cannot read private family schedules.
+* Telemetry Isolation: Impact metrics (e.g., checklist completion rates, resource referrals) are stripped of user_id and household_id at ingestion and batched into regional aggregates with a minimum cohort threshold (k >= 25) to prevent inference attacks.

@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HomeFront — Trusted Support Hub for Military Families</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              900: '#0A1D30',
+              800: '#0F2942',
+              700: '#183C5E',
+              100: '#E6EEF5',
+              50: '#F2F6FA',
+            },
+            sage: {
+              700: '#215245',
+              600: '#2E6F5E',
+              500: '#3B8A75',
+              100: '#E6F2EE',
+              50: '#F3F9F7',
+            },
+            sand: {
+              50: '#F8F9FA',
+              100: '#F1F3F5',
+              200: '#E2E6EA',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F8F9FA;
+      color: #1E293B;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tab-transition {
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .card-hover {
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(15, 41, 66, 0.08), 0 4px 10px -3px rgba(15, 41, 66, 0.04);
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F3F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP OPSEC & CONTEXT BANNER -->
+  <div class="bg-navy-900 text-slate-200 text-xs py-2 px-4 border-b border-navy-700">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sage-600/30 border border-sage-500/40 text-emerald-200 font-medium">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          OPSEC-Safe Mode: Coarse Postal Zone 411xxx • No Operational Data Stored
+        </span>
+        <span class="hidden md:inline text-slate-400">Zero unit, rank, or exact travel date collection</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="text-slate-300 flex items-center gap-1">
+          <i data-lucide="lock" class="w-3.5 h-3.5 text-emerald-400"></i>
+          Household DEK Active (E2EE)
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN HEADER -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        
+        <!-- Brand & Logo -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-navy-800 flex items-center justify-center text-white shadow-sm">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="#2E6F5E" fill-opacity="0.35" stroke="#FFFFFF"/>
+                <path d="M9 12l2 2 4-4" stroke="#6EE7B7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h1 class="font-display font-bold text-xl text-navy-800 tracking-tight">HomeFront</h1>
+                <span class="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-navy-50 text-navy-700 border border-navy-100">Trusted Support Hub</span>
+              </div>
+              <p class="text-xs text-slate-500">Verified welfare, relocation &amp; family coordination</p>
+            </div>
+          </div>
+
+          <!-- Mobile Language Switcher -->
+          <div class="flex lg:hidden items-center gap-1 bg-sand-100 p-1 rounded-lg border border-slate-200">
+            <button onclick="setLanguage('en')" class="lang-btn px-2 py-1 text-xs font-semibold rounded" data-lang="en">EN</button>
+            <button onclick="setLanguage('es')" class="lang-btn px-2 py-1 text-xs font-semibold rounded" data-lang="es">ES</button>
+            <button onclick="setLanguage('hi')" class="lang-btn px-2 py-1 text-xs font-semibold rounded" data-lang="hi">हिन्दी</button>
+          </div>
+        </div>
+
+        <!-- Controls: Language Switcher & Live Role Simulator -->
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- Desktop Language Switcher -->
+          <div class="hidden lg:flex items-center gap-1.5 bg-sand-100 p-1 rounded-lg border border-slate-200">
+            <i data-lucide="globe" class="w-3.5 h-3.5 text-slate-500 ml-1.5"></i>
+            <button onclick="setLanguage('en')" class="lang-btn px-2.5 py-1 text-xs font-semibold rounded transition" data-lang="en">English</button>
+            <button onclick="setLanguage('es')" class="lang-btn px-2.5 py-1 text-xs font-semibold rounded transition" data-lang="es">Español</button>
+            <button onclick="setLanguage('hi')" class="lang-btn px-2.5 py-1 text-xs font-semibold rounded transition" data-lang="hi">हिन्दी</button>
+          </div>
+
+          <!-- Role & Permission Switcher -->
+          <div class="flex items-center gap-2 bg-navy-50 border border-navy-100 px-3 py-1.5 rounded-xl w-full sm:w-auto">
+            <div class="flex items-center gap-1.5 text-xs font-semibold text-navy-800 whitespace-nowrap">
+              <i data-lucide="user-check" class="w-4 h-4 text-sage-600"></i>
+              <span>Active Role:</span>
+            </div>
+            <select id="roleSwitcher" onchange="setRole(this.value)" class="bg-white border border-slate-300 text-navy-800 text-xs font-semibold rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-sage-600 w-full sm:w-auto cursor-pointer">
+              <option value="family_admin">Family Admin (Primary Spouse)</option>
+              <option value="extended_caregiver">Extended Caregiver (Grandparent / Helper)</option>
+              <option value="verified_provider">Verified Provider (Welfare Liaison)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Role Permission Context Strip -->
+      <div id="roleBanner" class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="mt-3 flex space-x-1 overflow-x-auto pb-1" aria-label="Tabs">
+        <button onclick="switchTab('directory')" id="tab-directory" class="nav-tab flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-lg whitespace-nowrap transition">
+          <i data-lucide="book-open-check" class="w-4 h-4"></i>
+          <span>Verified Directory</span>
+          <span id="staleCountBadge" class="ml-1 px-1.5 py-0.2 text-[11px] rounded-full bg-amber-100 text-amber-800 font-semibold">1 Audit Due</span>
+        </button>
+        <button onclick="switchTab('relocation')" id="tab-relocation" class="nav-tab flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-lg whitespace-nowrap transition">
+          <i data-lucide="compass" class="w-4 h-4"></i>
+          <span>Relocation Planner</span>
+        </button>
+        <button onclick="switchTab('family')" id="tab-family" class="nav-tab flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-lg whitespace-nowrap transition">
+          <i data-lucide="calendar-heart" class="w-4 h-4"></i>
+          <span>Family &amp; Caregiver Hub</span>
+        </button>
+        <button onclick="switchTab('telemetry')" id="tab-telemetry" class="nav-tab flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-lg whitespace-nowrap transition">
+          <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+          <span>Impact &amp; Privacy Telemetry</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: VERIFIED WELFARE & SUPPORT DIRECTORY                           -->
+    <!-- ===================================================================== -->
+    <section id="view-directory" class="space-y-6">
+      <!-- Top Controls & OPSEC Sandbox Trigger -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+          <div>
+            <h2 class="font-display font-bold text-lg text-navy-800">Verified Welfare &amp; Support Directory</h2>
+            <p class="text-sm text-slate-600">Curated, institutionally audited guidance in plain language. Every listing enforces a 90-day freshness audit.</p>
+          </div>
+          <button onclick="openOpsecModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-white text-xs font-semibold shadow-xs transition cursor-pointer shrink-0">
+            <i data-lucide="shield-alert" class="w-4 h-4 text-emerald-300"></i>
+            <span>Submit Community Tip / Test OPSEC Filter</span>
+          </button>
+        </div>
+
+        <!-- Filters -->
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Support Pillar</label>
+            <select id="filterPillar" onchange="renderDirectory()" class="w-full bg-sand-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-navy-800 font-medium focus:outline-none focus:ring-2 focus:ring-sage-600">
+              <option value="all">All Support Pillars</option>
+              <option value="healthcare">Healthcare Access</option>
+              <option value="education">Children's Education</option>
+              <option value="housing">Housing &amp; Finance</option>
+              <option value="caregiver">Caregiver &amp; Mental Health</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Coarse Postal Zone / Region</label>
+            <select id="filterRegion" onchange="renderDirectory()" class="w-full bg-sand-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-navy-800 font-medium focus:outline-none focus:ring-2 focus:ring-sage-600">
+              <option value="all">All Regions (National + Local)</option>
+              <option value="411xxx">Zone 411xxx (Western Command Hub)</option>
+              <option value="110xxx">Zone 110xxx (Northern Cantonment)</option>
+              <option value="560xxx">Zone 560xxx (Southern Training Area)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Guidance Language</label>
+            <select id="filterLang" onchange="setLanguage(this.value)" class="w-full bg-sand-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-navy-800 font-medium focus:outline-none focus:ring-2 focus:ring-sage-600">
+              <option value="en">English (Plain Language)</option>
+              <option value="es">Español (Resumen Verificado)</option>
+              <option value="hi">हिन्दी (सरल भाषा सारांश)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Quick Search</label>
+            <div class="relative">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+              <input type="text" id="filterSearch" oninput="renderDirectory()" placeholder="School transfer, TRICARE, housing..." class="w-full bg-sand-50 border border-slate-200 rounded-lg pl-9 pr-3 py-2 text-sm text-navy-800 focus:outline-none focus:ring-2 focus:ring-sage-600" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Directory Cards Grid -->
+      <div id="directoryGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: PERSONALIZED RELOCATION & TRANSITION PLANNER                   -->
+    <!-- ===================================================================== -->
+    <section id="view-relocation" class="hidden space-y-6">
+      <!-- Planner Header & Life-Stage Toggles -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="font-display font-bold text-lg text-navy-800">Relocation &amp; Transition Planner</h2>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-navy-50 text-navy-700 border border-navy-100">
+                <i data-lucide="calendar" class="w-3.5 h-3.5 text-sage-600"></i>
+                Move Window: August 2026 (Month-Only OPSEC)
+              </span>
+            </div>
+            <p class="text-sm text-slate-600 mt-1">Customize your transition checklist using non-sensitive household profile tags. Exact travel dates and unit orders are never stored.</p>
+          </div>
+
+          <!-- Overall Progress -->
+          <div class="bg-sage-50 border border-sage-100 rounded-xl p-3.5 min-w-[240px]">
+            <div class="flex items-center justify-between text-xs font-semibold text-navy-800 mb-1.5">
+              <span>Transition Readiness</span>
+              <span id="relocationProgressText" class="text-sage-700">0%</span>
+            </div>
+            <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+              <div id="relocationProgressBar" class="bg-sage-600 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <p id="relocationTaskCount" class="text-[11px] text-slate-500 mt-1.5">0 of 0 tasks completed</p>
+          </div>
+        </div>
+
+        <!-- Life-Stage Profile Toggles -->
+        <div class="mt-4">
+          <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-2">Tailor Checklist by Household Situation (Click to toggle):</span>
+          <div id="lifeStageToggles" class="flex flex-wrap gap-2">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Add Custom Relocation Task (Hidden for Extended Caregiver) -->
+      <div id="addRelocationTaskBox" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs">
+        <form onsubmit="addRelocationTask(event)" class="flex flex-col md:flex-row items-stretch md:items-end gap-3">
+          <div class="flex-1">
+            <label class="block text-xs font-semibold text-navy-800 mb-1">New Transition Task</label>
+            <input type="text" id="newRelocTitle" required placeholder="e.g., Request sealed school transfer packet from Lincoln Elementary" class="w-full bg-sand-50 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sage-600" />
+          </div>
+          <div class="w-full md:w-36">
+            <label class="block text-xs font-semibold text-navy-800 mb-1">Timeline</label>
+            <select id="newRelocBucket" class="w-full bg-sand-50 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sage-600">
+              <option value="T-90 Days">T-90 Days</option>
+              <option value="T-60 Days">T-60 Days</option>
+              <option value="T-30 Days" selected>T-30 Days</option>
+              <option value="T-7 Days">T-7 Days</option>
+              <option value="T+30 Days">T+30 Days</option>
+            </select>
+          </div>
+          <div class="w-full md:w-44">
+            <label class="block text-xs font-semibold text-navy-800 mb-1">Visibility Scope</label>
+            <select id="newRelocScope" class="w-full bg-sand-50 border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sage-600">
+              <option value="household_only">Household Only</option>
+              <option value="caregiver_shared">Caregiver Shared</option>
+              <option value="private">Private (Admin Only)</option>
+            </select>
+          </div>
+          <button type="submit" class="px-4 py-2 bg-sage-600 hover:bg-sage-700 text-white text-sm font-semibold rounded-lg transition cursor-pointer flex items-center justify-center gap-1.5">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Add Task</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Caregiver Notice when in Caregiver Mode -->
+      <div id="relocationCaregiverNotice" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-4 flex items-start gap-3">
+        <i data-lucide="eye-off" class="w-5 h-5 text-amber-700 shrink-0 mt-0.5"></i>
+        <div class="text-xs text-amber-900">
+          <p class="font-semibold">Scoped Caregiver View Active</p>
+          <p class="mt-0.5">You are viewing only relocation tasks explicitly tagged <strong>Caregiver Shared</strong>. Financial, lease, and private family records are encrypted and hidden from your role.</p>
+        </div>
+      </div>
+
+      <!-- Timeline Buckets -->
+      <div id="relocationTimeline" class="space-y-4">
+        <!-- Populated via JS -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: FAMILY COORDINATION & CAREGIVER PERMISSIONS HUB                -->
+    <!-- ===================================================================== -->
+    <section id="view-family" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- Left Column: Household Members & Caregiver Access Control -->
+        <div class="lg:col-span-1 space-y-5">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-display font-bold text-base text-navy-800">Household &amp; Caregiver Access</h3>
+              <span class="px-2 py-0.5 text-[11px] font-semibold rounded bg-sage-100 text-sage-700">ReBAC Enforced</span>
+            </div>
+            <p class="text-xs text-slate-600 mb-4">Control what extended caregivers can see. Revoking access immediately invalidates their scoped decryption key.</p>
+
+            <!-- Household Roster -->
+            <div class="space-y-3">
+              <div class="p-3 rounded-xl bg-sand-50 border border-slate-200 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-8 h-8 rounded-full bg-navy-800 text-white flex items-center justify-center text-xs font-bold">M</div>
+                  <div>
+                    <p class="text-xs font-bold text-navy-800">Maya R. (You / Spouse)</p>
+                    <p class="text-[11px] text-slate-500">Role: Family Admin • Full Access</p>
+                  </div>
+                </div>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-navy-100 text-navy-800">Owner</span>
+              </div>
+
+              <div class="p-3 rounded-xl bg-sand-50 border border-slate-200 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-8 h-8 rounded-full bg-navy-700 text-white flex items-center justify-center text-xs font-bold">A</div>
+                  <div>
+                    <p class="text-xs font-bold text-navy-800">Arjun R. (Service Member)</p>
+                    <p class="text-[11px] text-slate-500">Role: Family Member • Household Scope</p>
+                  </div>
+                </div>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-200 text-slate-700">Member</span>
+              </div>
+
+              <!-- Extended Caregiver Card with Live Grant/Revoke Toggle -->
+              <div id="caregiverAccessCard" class="p-3.5 rounded-xl border transition">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-full bg-sage-600 text-white flex items-center justify-center text-xs font-bold">S</div>
+                    <div>
+                      <p class="text-xs font-bold text-navy-800">Sunita K. (Grandparent)</p>
+                      <p class="text-[11px] text-slate-600">Role: Extended Caregiver</p>
+                    </div>
+                  </div>
+                  <span id="caregiverStatusBadge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full">Active</span>
+                </div>
+
+                <div class="mt-3 pt-2.5 border-t border-slate-200/80 flex items-center justify-between text-xs">
+                  <span id="caregiverExpiryText" class="text-slate-600 flex items-center gap-1">
+                    <i data-lucide="clock" class="w-3.5 h-3.5 text-sage-600"></i>
+                    Access expires in 14 days
+                  </span>
+                  <button id="toggleCaregiverBtn" onclick="toggleCaregiverAccess()" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition cursor-pointer">
+                    Revoke Access
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Permission Legend Card -->
+          <div class="bg-navy-800 text-white rounded-2xl p-5 shadow-2xs space-y-3">
+            <h4 class="font-display font-bold text-sm flex items-center gap-2">
+              <i data-lucide="key-round" class="w-4 h-4 text-emerald-300"></i>
+              Visibility Scope Rules
+            </h4>
+            <div class="space-y-2.5 text-xs text-slate-200">
+              <div class="flex items-start gap-2">
+                <span class="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-200 border border-rose-400/30 text-[10px] font-semibold shrink-0 mt-0.5">Private</span>
+                <p>Visible only to the Family Admin who created it (e.g., personal counseling, financial aid).</p>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-200 border border-sky-400/30 text-[10px] font-semibold shrink-0 mt-0.5">Household</span>
+                <p>Shared between primary spouses/co-parents. Hidden from extended caregivers.</p>
+              </div>
+              <div class="flex items-start gap-2">
+                <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 text-[10px] font-semibold shrink-0 mt-0.5">Caregiver</span>
+                <p>Explicitly shared with active caregivers (e.g., school pickup, pediatric dental visit).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Shared Schedule & Permission-Scoped Items -->
+        <div class="lg:col-span-2 space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+              <div>
+                <h2 class="font-display font-bold text-lg text-navy-800">Shared Household Schedule &amp; Tasks</h2>
+                <p class="text-xs text-slate-600">Change any item's visibility scope below, then switch to <strong>Extended Caregiver</strong> in the top header to verify real-time access isolation.</p>
+              </div>
+              <div id="hiddenItemsPill" class="hidden px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+                <i data-lucide="lock" class="w-3.5 h-3.5 text-amber-600"></i>
+                <span id="hiddenItemsCount">0 items hidden by privacy scope</span>
+              </div>
+            </div>
+
+            <!-- Schedule List -->
+            <div id="familyScheduleList" class="mt-4 space-y-3">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: IMPACT & PRIVACY TELEMETRY                                     -->
+    <!-- ===================================================================== -->
+    <section id="view-telemetry" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="font-display font-bold text-lg text-navy-800">Privacy-Safe Regional Impact Telemetry</h2>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sage-100 text-sage-700">k-Anonymity Enforced (k &ge; 25)</span>
+            </div>
+            <p class="text-sm text-slate-600 mt-1">Aggregated outcomes for institutional welfare sponsors. Individual user IDs, household keys, and operational movements are never logged.</p>
+          </div>
+          <div class="text-xs text-slate-500 bg-sand-50 px-3 py-2 rounded-lg border border-slate-200">
+            Region Cohort: <strong>Zone 411xxx</strong> (Active Households: <strong>142</strong>)
+          </div>
+        </div>
+
+        <!-- KPI Metrics Grid -->
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 rounded-xl bg-sand-50 border border-slate-200">
+            <div class="flex items-center justify-between text-slate-500 mb-2">
+              <span class="text-xs font-semibold uppercase tracking-wider">Verified Connections</span>
+              <i data-lucide="link" class="w-4 h-4 text-sage-600"></i>
+            </div>
+            <p id="metricConnections" class="font-display font-bold text-2xl text-navy-800">1,284</p>
+            <p class="text-xs text-emerald-700 font-medium mt-1">+14% this month • Live counter</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-sand-50 border border-slate-200">
+            <div class="flex items-center justify-between text-slate-500 mb-2">
+              <span class="text-xs font-semibold uppercase tracking-wider">Relocation Tasks Done</span>
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-sage-600"></i>
+            </div>
+            <p id="metricTasks" class="font-display font-bold text-2xl text-navy-800">3,912</p>
+            <p class="text-xs text-slate-600 mt-1">Avg. 84% completed pre-move</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-sand-50 border border-slate-200">
+            <div class="flex items-center justify-between text-slate-500 mb-2">
+              <span class="text-xs font-semibold uppercase tracking-wider">Admin Burden Saved</span>
+              <i data-lucide="sparkles" class="w-4 h-4 text-sage-600"></i>
+            </div>
+            <p class="font-display font-bold text-2xl text-navy-800">6.4 hrs</p>
+            <p class="text-xs text-slate-600 mt-1">Self-reported per family / move</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-sand-50 border border-slate-200">
+            <div class="flex items-center justify-between text-slate-500 mb-2">
+              <span class="text-xs font-semibold uppercase tracking-wider">Directory Freshness</span>
+              <i data-lucide="shield-check" class="w-4 h-4 text-sage-600"></i>
+            </div>
+            <p id="metricFreshness" class="font-display font-bold text-2xl text-navy-800">83%</p>
+            <p id="metricFreshnessSub" class="text-xs text-amber-700 font-medium mt-1">1 listing awaiting 90-day audit</p>
+          </div>
+        </div>
+
+        <!-- SaaS Institutional Sustainability Note -->
+        <div class="mt-6 p-4 rounded-xl bg-navy-50 border border-navy-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <i data-lucide="building-2" class="w-5 h-5 text-navy-800 shrink-0 mt-0.5"></i>
+            <div>
+              <h4 class="text-xs font-bold text-navy-800">Institutional Licensing Sustainability Model</h4>
+              <p class="text-xs text-slate-600 mt-0.5">HomeFront is 100% free for military families, spouses, and caregivers. Welfare directorates and accredited NGOs license verified publishing portals and anonymized regional demand insights.</p>
+            </div>
+          </div>
+          <span class="text-xs font-semibold text-navy-800 bg-white px-3 py-1.5 rounded-lg border border-navy-100 shrink-0">Zero Ad-Tech • Zero Data Resale</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: OPSEC GUARDRAIL & COMMUNITY TIP SANDBOX                        -->
+  <!-- ===================================================================== -->
+  <div id="opsecModal" class="fixed inset-0 z-50 hidden bg-navy-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full border border-slate-200 shadow-xl overflow-hidden">
+      <div class="bg-navy-800 text-white px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="shield-alert" class="w-5 h-5 text-emerald-300"></i>
+          <h3 class="font-display font-bold text-base">OPSEC &amp; PII Scrubbing Middleware</h3>
+        </div>
+        <button onclick="closeOpsecModal()" class="text-slate-300 hover:text-white cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <p class="text-xs text-slate-600">
+          Before any community tip or resource update is stored, HomeFront's edge filter scans for military unit identifiers, deployment dates, ship movements, or exact street addresses. Try typing a sample note or click a test preset below:
+        </p>
+
+        <!-- Quick Test Presets -->
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="fillOpsecSample('safe')" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 cursor-pointer">
+            Test Safe Tip
+          </button>
+          <button type="button" onclick="fillOpsecSample('unit')" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100 cursor-pointer">
+            Test Unit + Deployment Leak
+          </button>
+          <button type="button" onclick="fillOpsecSample('address')" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-rose-50 text-rose-800 border border-rose-200 hover:bg-rose-100 cursor-pointer">
+            Test Exact Street Address
+          </button>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-navy-800 mb-1">Community Resource Tip (Zone 411xxx)</label>
+          <textarea id="opsecInput" rows="3" oninput="evaluateOpsecLive()" placeholder="Share helpful non-operational info (e.g., pediatric clinic walk-in hours)..." class="w-full bg-sand-50 border border-slate-300 rounded-xl p-3 text-sm text-navy-800 focus:outline-none focus:ring-2 focus:ring-sage-600"></textarea>
+        </div>
+
+        <!-- Live Guardrail Status Box -->
+        <div id="opsecStatusBox" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">
+          Waiting for input... Automated NER &amp; regex rules active.
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button onclick="closeOpsecModal()" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">Cancel</button>
+          <button id="opsecSubmitBtn" onclick="submitOpsecTip()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-sage-600 hover:bg-sage-700 text-white transition cursor-pointer">
+            Submit Verified Tip
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. APPLICATION STATE
+    // -----------------------------------------------------------------------
+    const state = {
+      activeTab: 'directory',
+      currentRole: 'family_admin', // 'family_admin' | 'extended_caregiver' | 'verified_provider'
+      currentLang: 'en',           // 'en' | 'es' | 'hi'
+      caregiverAccessActive: true,
+      globalConnections: 1284,
+      globalTasksCompleted: 3912,
+      selectedLifeStages: ['school_age', 'off_base_rental'],
+
+      // Directory Resources (Multilingual + 90-day Audit Metadata)
+      resources: [
+        {
+          id: 'res-1',
+          orgName: 'Defence Family Healthcare & TRICARE Liaison',
+          pillar: 'healthcare',
+          pillarLabel: 'Healthcare Access',
+          region: '411xxx',
+          lastVerified: '2026-10-18',
+          daysSinceAudit: 42,
+          isStale: false,
+          connections: 412,
+          contact: 'Helpline: 1800-11-4422 • Walk-in: Mon–Sat 09:00–16:00',
+          content: {
+            en: {
+              title: 'Primary Care & Pediatric Referral Transfer Desk',
+              summary: 'Fast-tracks specialist referrals and immunization transfers for newly relocated military dependents without coverage gaps.',
+              eligibility: ['Active duty or veteran dependent card', 'Coarse regional registration (Zone 411xxx)', 'Prior immunization record']
+            },
+            es: {
+              title: 'Mesa de Transferencia de Atención Primaria y Pediatría',
+              summary: 'Acelera las derivaciones a especialistas y transferencias de vacunación para familias militares recién trasladadas sin interrupciones.',
+              eligibility: ['Tarjeta de dependiente activo o veterano', 'Registro regional (Zona 411xxx)', 'Cartilla de vacunación previa']
+            },
+            hi: {
+              title: 'प्राथमिक स्वास्थ्य एवं बाल चिकित्सा रेफरल सहायता केंद्र',
+              summary: 'नव-स्थानांतरित सैन्य परिवारों के लिए बिना किसी रुकावट के विशेषज्ञ रेफरल और टीकाकरण रिकॉर्ड स्थानांतरण की सुविधा।',
+              eligibility: ['सक्रिय सेवा या पूर्व सैनिक आश्रित कार्ड', 'क्षेत्रीय पंजीकरण (ज़ोन 411xxx)', 'पिछला टीकाकरण रिकॉर्ड']
+            }
+          }
+        },
+        {
+          id: 'res-2',
+          orgName: 'Central School Transition & Education Board',
+          pillar: 'education',
+          pillarLabel: "Children's Education",
+          region: '411xxx',
+          lastVerified: '2026-08-12',
+          daysSinceAudit: 109,
+          isStale: true, // > 90 days! Can be re-verified by Verified Provider role
+          connections: 329,
+          contact: 'Portal: edu-bridge.gov.in • Dedicated Liaison Desk',
+          content: {
+            en: {
+              title: 'Mid-Year School Admission & Credit Continuity Guarantee',
+              summary: 'Protects students from credit loss during mid-semester relocations and waives late-admission seat caps across accredited schools.',
+              eligibility: ['School-age children (Grades K–12)', 'Transfer Certificate (TC) from prior school', 'No unit orders required']
+            },
+            es: {
+              title: 'Garantía de Admisión Escolar a Mitad de Año y Continuidad',
+              summary: 'Protege a los estudiantes contra la pérdida de créditos durante traslados a mitad de semestre y exime límites de cupo.',
+              eligibility: ['Niños en edad escolar (Grados K–12)', 'Certificado de traslado escolar previo', 'No se requieren órdenes de unidad']
+            },
+            hi: {
+              title: 'मध्य-सत्र विद्यालय प्रवेश एवं शैक्षणिक निरंतरता सहायता',
+              summary: 'सत्र के बीच स्थानांतरण के दौरान बच्चों के शैक्षणिक वर्ष की सुरक्षा और मान्यता प्राप्त स्कूलों में प्राथमिकता प्रवेश।',
+              eligibility: ['स्कूली आयु के बच्चे (कक्षा K–12)', 'पिछले स्कूल का स्थानांतरण प्रमाण पत्र', 'यूनिट आदेश की आवश्यकता नहीं']
+            }
+          }
+        },
+        {
+          id: 'res-3',
+          orgName: 'Armed Forces Housing & Tenant Legal Aid',
+          pillar: 'housing',
+          pillarLabel: 'Housing & Finance',
+          region: '110xxx',
+          lastVerified: '2026-11-05',
+          daysSinceAudit: 24,
+          isStale: false,
+          connections: 285,
+          contact: 'Advisory Line: 1800-22-8890 • Virtual Lease Review',
+          content: {
+            en: {
+              title: 'Military Clause Lease Review & Deposit Protection',
+              summary: 'Free legal review of civilian rental agreements to ensure early-termination relocation clauses and security deposit protections.',
+              eligibility: ['Serving personnel & spouses', 'Draft civilian lease agreement', 'Available across all postal zones']
+            },
+            es: {
+              title: 'Revisión de Contratos de Alquiler y Protección de Depósito',
+              summary: 'Revisión legal gratuita de contratos civiles para garantizar cláusulas de rescisión por traslado y protección del depósito.',
+              eligibility: ['Personal en servicio y cónyuges', 'Borrador de contrato de alquiler', 'Disponible en todas las zonas']
+            },
+            hi: {
+              title: 'आवास किराया अनुबंध समीक्षा एवं सुरक्षा जमा सहायता',
+              summary: 'स्थानांतरण की स्थिति में बिना जुर्माने अनुबंध समाप्ति सुनिश्चित करने हेतु किराया समझौतों की निःशुल्क कानूनी जांच।',
+              eligibility: ['सेवारत कर्मी और जीवनसाथी', 'किराया अनुबंध का मसौदा', 'सभी डाक क्षेत्रों में उपलब्ध']
+            }
+          }
+        },
+        {
+          id: 'res-4',
+          orgName: 'Spouse & Caregiver Resilience Network',
+          pillar: 'caregiver',
+          pillarLabel: 'Caregiver & Mental Health',
+          region: '560xxx',
+          lastVerified: '2026-11-14',
+          daysSinceAudit: 15,
+          isStale: false,
+          connections: 258,
+          contact: '24/7 Confidential Peer Line • Multilingual Counselors',
+          content: {
+            en: {
+              title: 'Respite Childcare & Confidential Spouse Counseling',
+              summary: 'Provides 16 hours/month of vetted respite childcare during high-tempo periods plus confidential non-medical counseling.',
+              eligibility: ['Spouses, co-parents & primary caregivers', 'Zero reporting to chain of command', 'Online or in-person sessions']
+            },
+            es: {
+              title: 'Cuidado Infantil de Relevo y Consejería Confidencial',
+              summary: 'Ofrece 16 horas al mes de cuidado infantil verificado y consejería confidencial sin informes a la cadena de mando.',
+              eligibility: ['Cónyuges y cuidadores principales', 'Cero reportes a la cadena de mando', 'Sesiones en línea o presenciales']
+            },
+            hi: {
+              title: 'आपातकालीन शिशु देखभाल एवं गोपनीय परामर्श सेवा',
+              summary: 'व्यस्त पारिवारिक समय के दौरान प्रति माह 16 घंटे प्रमाणित शिशु देखभाल और पूर्णतः गोपनीय परामर्श सहायता।',
+              eligibility: ['जीवनसाथी और प्राथमिक देखभालकर्ता', 'कमांड श्रृंखला को कोई रिपोर्टिंग नहीं', 'ऑनलाइन या व्यक्तिगत सत्र']
+            }
+          }
+        }
+      ],
+
+      // Life-Stage Options for Relocation Planner
+      lifeStageOptions: [
+        { id: 'school_age', label: 'School-Age Children', icon: 'graduation-cap' },
+        { id: 'off_base_rental', label: 'Off-Base Civilian Rental', icon: 'home' },
+        { id: 'pet_relocation', label: 'Pet Relocation', icon: 'paw-print' },
+        { id: 'spouse_career', label: 'Spouse Career Transfer', icon: 'briefcase' }
+      ],
+
+      // Relocation Tasks
+      relocationTasks: [
+        {
+          id: 'rt-1',
+          bucket: 'T-90 Days',
+          title: 'Request sealed academic transcripts & IEP/504 plans from current school',
+          stageTag: 'school_age',
+          scope: 'household_only',
+          completed: true
+        },
+        {
+          id: 'rt-2',
+          bucket: 'T-90 Days',
+          title: 'Submit notice to vacate & invoke military relocation lease clause',
+          stageTag: 'off_base_rental',
+          scope: 'private',
+          completed: true
+        },
+        {
+          id: 'rt-3',
+          bucket: 'T-60 Days',
+          title: 'Schedule veterinary travel health certificate & vaccination update',
+          stageTag: 'pet_relocation',
+          scope: 'caregiver_shared',
+          completed: false
+        },
+        {
+          id: 'rt-4',
+          bucket: 'T-60 Days',
+          title: 'Apply for professional license portability reimbursement',
+          stageTag: 'spouse_career',
+          scope: 'private',
+          completed: false
+        },
+        {
+          id: 'rt-5',
+          bucket: 'T-30 Days',
+          title: 'Confirm grandparent pickup schedule for packing & inventory week',
+          stageTag: 'all',
+          scope: 'caregiver_shared',
+          completed: false
+        },
+        {
+          id: 'rt-6',
+          bucket: 'T-30 Days',
+          title: 'Transfer primary healthcare & pediatric dental records to Zone 411xxx',
+          stageTag: 'all',
+          scope: 'household_only',
+          completed: false
+        },
+        {
+          id: 'rt-7',
+          bucket: 'T-7 Days',
+          title: 'Pack essential hand-carry binder (birth certificates, immunization cards)',
+          stageTag: 'all',
+          scope: 'household_only',
+          completed: false
+        },
+        {
+          id: 'rt-8',
+          bucket: 'T+30 Days',
+          title: 'Register children at Zone 411xxx school liaison office',
+          stageTag: 'school_age',
+          scope: 'household_only',
+          completed: false
+        }
+      ],
+
+      // Family Schedule & Caregiver Permissions Items
+      familyEvents: [
+        {
+          id: 'fe-1',
+          day: 'Tomorrow • 15:15',
+          title: 'School Pickup & Soccer Practice (Aarav)',
+          locationNote: 'Community Sports Complex — Gate B',
+          assignee: 'Sunita K. (Grandparent)',
+          scope: 'caregiver_shared'
+        },
+        {
+          id: 'fe-2',
+          day: 'Wednesday • 10:30',
+          title: 'Pediatric Dental Checkup (Meera)',
+          locationNote: 'Zone 411xxx Family Dental Clinic',
+          assignee: 'Sunita K. (Grandparent)',
+          scope: 'caregiver_shared'
+        },
+        {
+          id: 'fe-3',
+          day: 'Thursday • 14:00',
+          title: 'Off-Base Lease Deposit Escrow Settlement',
+          locationNote: 'Virtual Legal Aid Portal',
+          assignee: 'Maya R. & Arjun R.',
+          scope: 'household_only'
+        },
+        {
+          id: 'fe-4',
+          day: 'Friday • 17:00',
+          title: 'Confidential Spouse Resilience Counseling Session',
+          locationNote: 'Telehealth Video Link (Encrypted)',
+          assignee: 'Maya R. (Personal)',
+          scope: 'private'
+        }
+      ]
+    };
+
+    // -----------------------------------------------------------------------
+    // 2. ROLE & PERMISSION ENGINE
+    // -----------------------------------------------------------------------
+    function setRole(newRole) {
+      state.currentRole = newRole;
+      document.getElementById('roleSwitcher').value = newRole;
+      renderRoleBanner();
+      renderDirectory();
+      renderRelocation();
+      renderFamilyHub();
+      lucide.createIcons();
+
+      const roleNames = {
+        family_admin: 'Family Admin (Primary Spouse)',
+        extended_caregiver: 'Extended Caregiver (Scoped View)',
+        verified_provider: 'Verified Provider (Welfare Liaison)'
+      };
+      showToast(`Switched active role to ${roleNames[newRole]}`, 'info');
+    }
+
+    function renderRoleBanner() {
+      const banner = document.getElementById('roleBanner');
+      if (state.currentRole === 'family_admin') {
+        banner.innerHTML = `
+          <div class="flex items-center gap-2 text-navy-800">
+            <span class="w-2 h-2 rounded-full bg-sage-600"></span>
+            <span><strong>Family Admin View:</strong> Full visibility across <em>Private</em>, <em>Household Only</em>, and <em>Caregiver Shared</em> items. You can grant or revoke caregiver keys.</span>
+          </div>
+          <span class="text-slate-500 font-medium">Permissions: Read/Write Household DEK</span>
+        `;
+      } else if (state.currentRole === 'extended_caregiver') {
+        const statusText = state.caregiverAccessActive
+          ? 'Active Scoped Access (Expires in 14 days)'
+          : 'ACCESS REVOKED BY FAMILY ADMIN';
+        banner.innerHTML = `
+          <div class="flex items-center gap-2 text-amber-900">
+            <span class="w-2 h-2 rounded-full ${state.caregiverAccessActive ? 'bg-amber-500' : 'bg-rose-600'}"></span>
+            <span><strong>Extended Caregiver View (Zero-Trust Scoped):</strong> Private &amp; Household-only records are cryptographically hidden. Showing only <em>Caregiver Shared</em> items.</span>
+          </div>
+          <span class="font-semibold ${state.caregiverAccessActive ? 'text-sage-700' : 'text-rose-700'}">${statusText}</span>
+        `;
+      } else {
+        banner.innerHTML = `
+          <div class="flex items-center gap-2 text-navy-800">
+            <span class="w-2 h-2 rounded-full bg-sky-600"></span>
+            <span><strong>Verified Provider View:</strong> Authorized welfare liaison mode. You can certify &gt;90-day stale directory listings and inspect k-anonymized impact metrics.</span>
+          </div>
+          <span class="text-slate-500 font-medium">Zero access to individual family schedules</span>
+        `;
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. NAVIGATION & LANGUAGE SWITCHER
+    // -----------------------------------------------------------------------
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      ['directory', 'relocation', 'family', 'telemetry'].forEach(t => {
+        const view = document.getElementById(`view-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tabId) {
+          view.classList.remove('hidden');
+          btn.className = 'nav-tab flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-lg whitespace-nowrap bg-navy-800 text-white shadow-2xs';
+        } else {
+          view.classList.add('hidden');
+          btn.className = 'nav-tab flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-lg whitespace-nowrap text-slate-600 hover:bg-sand-100 hover:text-navy-800';
+        }
+      });
+      lucide.createIcons();
+    }
+
+    function setLanguage(lang) {
+      state.currentLang = lang;
+      const filterLangEl = document.getElementById('filterLang');
+      if (filterLangEl) filterLangEl.value = lang;
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        if (btn.dataset.lang === lang) {
+          btn.classList.add('bg-white', 'text-navy-800', 'shadow-2xs');
+          btn.classList.remove('text-slate-600');
+        } else {
+          btn.classList.remove('bg-white', 'text-navy-800', 'shadow-2xs');
+          btn.classList.add('text-slate-600');
+        }
+      });
+      renderDirectory();
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. VERIFIED DIRECTORY MODULE
+    // -----------------------------------------------------------------------
+    function renderDirectory() {
+      const pillar = document.getElementById('filterPillar').value;
+      const region = document.getElementById('filterRegion').value;
+      const query = document.getElementById('filterSearch').value.toLowerCase().trim();
+      const lang = state.currentLang;
+
+      const filtered = state.resources.filter(r => {
+        const matchesPillar = pillar === 'all' || r.pillar === pillar;
+        const matchesRegion = region === 'all' || r.region === region;
+        const localized = r.content[lang] || r.content.en;
+        const matchesQuery = !query ||
+          localized.title.toLowerCase().includes(query) ||
+          localized.summary.toLowerCase().includes(query) ||
+          r.orgName.toLowerCase().includes(query);
+        return matchesPillar && matchesRegion && matchesQuery;
+      });
+
+      // Update stale badge count in header & telemetry
+      const staleCount = state.resources.filter(r => r.isStale).length;
+      const staleBadge = document.getElementById('staleCountBadge');
+      if (staleCount > 0) {
+        staleBadge.classList.remove('hidden');
+        staleBadge.textContent = `${staleCount} Audit Due`;
+      } else {
+        staleBadge.classList.add('hidden');
+      }
+      updateTelemetryDisplay();
+
+      const grid = document.getElementById('directoryGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center">
+            <p class="font-semibold text-navy-800">No verified listings match your current filter.</p>
+            <p class="text-xs text-slate-500 mt-1">Try selecting "All Regions" or clearing your search term.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(res => {
+        const loc = res.content[lang] || res.content.en;
+        const freshnessBadge = res.isStale
+          ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 border border-amber-200">
+               <i data-lucide="alert-triangle" class="w-3 h-3 text-amber-600"></i>
+               Audit Due (${res.daysSinceAudit}d ago)
+             </span>`
+          : `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sage-100 text-sage-700 border border-sage-200">
+               <i data-lucide="check-circle" class="w-3 h-3 text-sage-600"></i>
+               Verified ${res.daysSinceAudit}d ago
+             </span>`;
+
+        const providerAuditBtn = (state.currentRole === 'verified_provider' && res.isStale)
+          ? `<button onclick="recertifyResource('${res.id}')" class="w-full mt-3 py-2 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-2xs transition cursor-pointer">
+               <i data-lucide="shield-check" class="w-4 h-4"></i>
+               <span>Re-Certify 90-Day Audit Now (Provider Action)</span>
+             </button>`
+          : '';
+
+        return `
+          <article class="bg-white rounded-2xl border ${res.isStale ? 'border-amber-300' : 'border-slate-200'} p-5 shadow-2xs card-hover flex flex-col justify-between">
+            <div>
+              <!-- Top Metadata Row -->
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-navy-50 text-navy-700">
+                  ${res.pillarLabel} • Zone ${res.region}
+                </span>
+                ${freshnessBadge}
+              </div>
+
+              <!-- Organization & Title -->
+              <div class="flex items-center gap-1.5 text-xs font-semibold text-sage-700 mb-1">
+                <i data-lucide="badge-check" class="w-4 h-4 text-sage-600 shrink-0"></i>
+                <span>${res.orgName}</span>
+              </div>
+              <h3 class="font-display font-bold text-base text-navy-800 leading-snug">${loc.title}</h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">${loc.summary}</p>
+
+              <!-- Eligibility Checklist -->
+              <div class="mt-3.5 pt-3 border-t border-slate-100">
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Eligibility &amp; What to Bring:</p>
+                <ul class="space-y-1">
+                  ${loc.eligibility.map(item => `
+                    <li class="text-xs text-slate-700 flex items-start gap-1.5">
+                      <i data-lucide="check" class="w-3.5 h-3.5 text-sage-600 shrink-0 mt-0.5"></i>
+                      <span>${item}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+            </div>
+
+            <!-- Footer Actions -->
+            <div class="mt-4 pt-3 border-t border-slate-100">
+              <p class="text-[11px] text-slate-500 mb-2.5 flex items-center gap-1.5">
+                <i data-lucide="phone-call" class="w-3.5 h-3.5 text-navy-700"></i>
+                <span>${res.contact}</span>
+              </p>
+              <div class="flex items-center justify-between gap-2">
+                <button onclick="connectResource('${res.id}')" class="flex-1 py-2 px-3 rounded-xl bg-navy-800 hover:bg-navy-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer">
+                  <i data-lucide="bookmark-check" class="w-3.5 h-3.5 text-emerald-300"></i>
+                  <span>Connect / Save Resource</span>
+                </button>
+                <span class="px-2.5 py-2 rounded-xl bg-sand-100 text-slate-600 text-[11px] font-semibold" title="Anonymized regional referral count">
+                  ${res.connections} connects
+                </span>
+              </div>
+              ${providerAuditBtn}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function connectResource(resId) {
+      const resource = state.resources.find(r => r.id === resId);
+      if (!resource) return;
+      resource.connections += 1;
+      state.globalConnections += 1;
+      renderDirectory();
+      showToast('Resource saved! Anonymized referral logged (no user ID attached).', 'success');
+    }
+
+    function recertifyResource(resId) {
+      const resource = state.resources.find(r => r.id === resId);
+      if (!resource) return;
+      resource.isStale = false;
+      resource.daysSinceAudit = 0;
+      resource.lastVerified = '2026-11-29';
+      renderDirectory();
+      showToast(`90-Day Audit Certified for "${resource.orgName}".`, 'success');
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. OPSEC GUARDRAIL SANDBOX MODAL
+    // -----------------------------------------------------------------------
+    function openOpsecModal() {
+      document.getElementById('opsecModal').classList.remove('hidden');
+      document.getElementById('opsecInput').value = '';
+      evaluateOpsecLive();
+      lucide.createIcons();
+    }
+
+    function closeOpsecModal() {
+      document.getElementById('opsecModal').classList.add('hidden');
+    }
+
+    function fillOpsecSample(type) {
+      const input = document.getElementById('opsecInput');
+      if (type === 'safe') {
+        input.value = 'The pediatric immunization clinic near the Zone 411xxx community library now offers Saturday walk-in slots from 09:00 to 13:00.';
+      } else if (type === 'unit') {
+        input.value = 'My spouse with 4th Battalion is deploying on 14 August 2026 from Dockyard Gate 3, looking for carpool help.';
+      } else if (type === 'address') {
+        input.value = 'We are subletting our apartment at 42 MG Road, Flat 3B, Pune 411001 starting next week.';
+      }
+      evaluateOpsecLive();
+    }
+
+    function evaluateOpsecLive() {
+      const text = document.getElementById('opsecInput').value.trim();
+      const statusBox = document.getElementById('opsecStatusBox');
+      const submitBtn = document.getElementById('opsecSubmitBtn');
+
+      if (!text) {
+        statusBox.className = 'p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600';
+        statusBox.innerHTML = 'Waiting for input... Automated NER &amp; regex rules active.';
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        return false;
+      }
+
+      // Regex patterns detecting operational & PII leaks
+      const unitPattern = /\b(\d+(st|nd|rd|th)?\s*(battalion|brigade|regiment|squadron|division|corps|fleet)|dockyard|deployment|deploying)\b/i;
+      const exactDatePattern = /\b(\d{1,2}\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{4})\b/i;
+      const addressPattern = /\b(\d{1,4}\s+[a-z0-9\s]+(road|street|st|ave|avenue|lane|flat|apt|sector)\b|\b\d{6}\b)/i;
+
+      const issues = [];
+      if (unitPattern.test(text)) issues.push('Military unit designation or deployment movement detected');
+      if (exactDatePattern.test(text)) issues.push('Exact operational/travel date detected (use Month/Year only)');
+      if (addressPattern.test(text)) issues.push('Exact street address or full 6-digit PIN code detected (use 411xxx)');
+
+      if (issues.length > 0) {
+        statusBox.className = 'p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-900 space-y-1';
+        statusBox.innerHTML = `
+          <div class="font-bold flex items-center gap-1.5 text-rose-700">
+            <i data-lucide="octagon-alert" class="w-4 h-4 shrink-0"></i>
+            <span>OPSEC Guardrail Blocked Submission</span>
+          </div>
+          <ul class="list-disc pl-5 space-y-0.5 mt-1">
+            ${issues.map(i => `<li>${i}</li>`).join('')}
+          </ul>
+        `;
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        lucide.createIcons();
+        return false;
+      } else {
+        statusBox.className = 'p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 flex items-center gap-2';
+        statusBox.innerHTML = `
+          <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+          <span><strong>OPSEC Check Passed:</strong> No unit codes, exact dates, or street addresses detected. Safe to publish.</span>
+        `;
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        lucide.createIcons();
+        return true;
+      }
+    }
+
+    function submitOpsecTip() {
+      if (!evaluateOpsecLive()) return;
+      closeOpsecModal();
+      showToast('Community tip passed OPSEC filter and queued for liaison review!', 'success');
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. RELOCATION & TRANSITION PLANNER MODULE
+    // -----------------------------------------------------------------------
+    function renderLifeStageToggles() {
+      const container = document.getElementById('lifeStageToggles');
+      container.innerHTML = state.lifeStageOptions.map(opt => {
+        const active = state.selectedLifeStages.includes(opt.id);
+        return `
+          <button onclick="toggleLifeStage('${opt.id}')" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+            active
+              ? 'bg-navy-800 text-white border-navy-800 shadow-2xs'
+              : 'bg-sand-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+          }">
+            <i data-lucide="${opt.icon}" class="w-3.5 h-3.5 ${active ? 'text-emerald-300' : 'text-slate-400'}"></i>
+            <span>${opt.label}</span>
+            ${active ? '<i data-lucide="check" class="w-3 h-3 text-emerald-300"></i>' : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleLifeStage(stageId) {
+      if (state.selectedLifeStages.includes(stageId)) {
+        state.selectedLifeStages = state.selectedLifeStages.filter(s => s !== stageId);
+      } else {
+        state.selectedLifeStages.push(stageId);
+      }
+      renderRelocation();
+    }
+
+    function renderRelocation() {
+      renderLifeStageToggles();
+
+      // Role visibility checks
+      const addBox = document.getElementById('addRelocationTaskBox');
+      const caregiverNotice = document.getElementById('relocationCaregiverNotice');
+
+      if (state.currentRole === 'extended_caregiver') {
+        addBox.classList.add('hidden');
+        caregiverNotice.classList.remove('hidden');
+      } else {
+        addBox.classList.remove('hidden');
+        caregiverNotice.classList.add('hidden');
+      }
+
+      // Filter tasks by selected life stages AND active role permissions
+      const visibleTasks = state.relocationTasks.filter(task => {
+        const matchesStage = task.stageTag === 'all' || state.selectedLifeStages.includes(task.stageTag);
+        if (!matchesStage) return false;
+
+        if (state.currentRole === 'extended_caregiver') {
+          return state.caregiverAccessActive && task.scope === 'caregiver_shared';
+        }
+        return true;
+      });
+
+      // Update progress bar
+      const completedCount = visibleTasks.filter(t => t.completed).length;
+      const pct = visibleTasks.length > 0 ? Math.round((completedCount / visibleTasks.length) * 100) : 0;
+      document.getElementById('relocationProgressBar').style.width = `${pct}%`;
+      document.getElementById('relocationProgressText').textContent = `${pct}%`;
+      document.getElementById('relocationTaskCount').textContent = `${completedCount} of ${visibleTasks.length} visible tasks completed`;
+
+      // Group by Timeline Bucket
+      const buckets = ['T-90 Days', 'T-60 Days', 'T-30 Days', 'T-7 Days', 'T+30 Days'];
+      const timelineContainer = document.getElementById('relocationTimeline');
+
+      if (visibleTasks.length === 0) {
+        timelineContainer.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center">
+            <p class="font-semibold text-navy-800 text-sm">No relocation tasks visible for your current role or filter selection.</p>
+            <p class="text-xs text-slate-500 mt-1">Switch to Family Admin or enable additional household tags above.</p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      timelineContainer.innerHTML = buckets.map(bucket => {
+        const bucketTasks = visibleTasks.filter(t => t.bucket === bucket);
+        if (bucketTasks.length === 0) return '';
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs">
+            <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-navy-800 text-white text-xs font-bold">${bucket}</span>
+                <span class="text-xs font-medium text-slate-500">${bucketTasks.length} milestone${bucketTasks.length > 1 ? 's' : ''}</span>
+              </div>
+            </div>
+            <div class="space-y-2">
+              ${bucketTasks.map(task => `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl border ${task.completed ? 'bg-sage-50/60 border-sage-200' : 'bg-sand-50 border-slate-200'}">
+                  <label class="flex items-start gap-3 cursor-pointer flex-1">
+                    <input type="checkbox" ${task.completed ? 'checked' : ''} onchange="toggleRelocTask('${task.id}')" class="mt-0.5 w-4 h-4 rounded text-sage-600 focus:ring-sage-600 cursor-pointer" />
+                    <span class="text-xs sm:text-sm font-medium ${task.completed ? 'line-through text-slate-400' : 'text-navy-800'}">${task.title}</span>
+                  </label>
+                  <div class="flex items-center gap-2 self-end sm:self-center">
+                    ${renderScopeBadge(task.scope)}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function toggleRelocTask(taskId) {
+      const task = state.relocationTasks.find(t => t.id === taskId);
+      if (!task) return;
+      task.completed = !task.completed;
+      if (task.completed) {
+        state.globalTasksCompleted += 1;
+        showToast('Milestone completed! Encrypted state synced.', 'success');
+      } else {
+        state.globalTasksCompleted -= 1;
+      }
+      renderRelocation();
+      updateTelemetryDisplay();
+    }
+
+    function addRelocationTask(e) {
+      e.preventDefault();
+      const titleInput = document.getElementById('newRelocTitle');
+      const bucket = document.getElementById('newRelocBucket').value;
+      const scope = document.getElementById('newRelocScope').value;
+      if (!titleInput.value.trim()) return;
+
+      state.relocationTasks.unshift({
+        id: 'rt-' + Date.now(),
+        bucket,
+        title: titleInput.value.trim(),
+        stageTag: 'all',
+        scope,
+        completed: false
+      });
+
+      titleInput.value = '';
+      renderRelocation();
+      showToast('Added transition milestone with selected visibility scope.', 'success');
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. FAMILY COORDINATION & CAREGIVER PERMISSIONS HUB
+    // -----------------------------------------------------------------------
+    function renderScopeBadge(scope) {
+      if (scope === 'private') {
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200"><i data-lucide="lock" class="w-3 h-3"></i>Private</span>`;
+      }
+      if (scope === 'household_only') {
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-sky-50 text-sky-700 border border-sky-200"><i data-lucide="home" class="w-3 h-3"></i>Household Only</span>`;
+      }
+      return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200"><i data-lucide="users" class="w-3 h-3"></i>Caregiver Shared</span>`;
+    }
+
+    function renderFamilyHub() {
+      // Update Caregiver Access Card
+      const card = document.getElementById('caregiverAccessCard');
+      const badge = document.getElementById('caregiverStatusBadge');
+      const expiry = document.getElementById('caregiverExpiryText');
+      const toggleBtn = document.getElementById('toggleCaregiverBtn');
+
+      if (state.caregiverAccessActive) {
+        card.className = 'p-3.5 rounded-xl border border-sage-200 bg-sage-50/70 transition';
+        badge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sage-600 text-white';
+        badge.textContent = 'Active';
+        expiry.innerHTML = `<i data-lucide="clock" class="w-3.5 h-3.5 text-sage-600"></i> Access expires in 14 days`;
+        toggleBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 cursor-pointer';
+        toggleBtn.textContent = 'Revoke Access';
+      } else {
+        card.className = 'p-3.5 rounded-xl border border-rose-200 bg-rose-50/60 transition';
+        badge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-rose-600 text-white';
+        badge.textContent = 'Revoked';
+        expiry.innerHTML = `<i data-lucide="shield-off" class="w-3.5 h-3.5 text-rose-600"></i> Caregiver key invalidated`;
+        toggleBtn.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-sage-600 text-white hover:bg-sage-700 cursor-pointer';
+        toggleBtn.textContent = 'Grant 14-Day Access';
+      }
+
+      // Disable revoke button if current role is not family_admin
+      if (state.currentRole !== 'family_admin') {
+        toggleBtn.disabled = true;
+        toggleBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      } else {
+        toggleBtn.disabled = false;
+        toggleBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      }
+
+      // Filter Family Events based on Role & Caregiver Access State
+      const scheduleList = document.getElementById('familyScheduleList');
+      const hiddenPill = document.getElementById('hiddenItemsPill');
+      const hiddenCountText = document.getElementById('hiddenItemsCount');
+
+      let visibleEvents = [];
+      let hiddenCount = 0;
+
+      if (state.currentRole === 'family_admin') {
+        visibleEvents = state.familyEvents;
+      } else if (state.currentRole === 'extended_caregiver') {
+        if (state.caregiverAccessActive) {
+          visibleEvents = state.familyEvents.filter(e => e.scope === 'caregiver_shared');
+          hiddenCount = state.familyEvents.length - visibleEvents.length;
+        } else {
+          visibleEvents = [];
+          hiddenCount = state.familyEvents.length;
+        }
+      } else {
+        // Verified provider sees zero private household schedules
+        visibleEvents = [];
+        hiddenCount = state.familyEvents.length;
+      }
+
+      if (hiddenCount > 0) {
+        hiddenPill.classList.remove('hidden');
+        hiddenCountText.textContent = `${hiddenCount} private/household item${hiddenCount > 1 ? 's' : ''} hidden`;
+      } else {
+        hiddenPill.classList.add('hidden');
+      }
+
+      if (visibleEvents.length === 0) {
+        scheduleList.innerHTML = `
+          <div class="p-8 rounded-xl bg-sand-50 border border-slate-200 text-center space-y-2">
+            <div class="w-10 h-10 rounded-full bg-navy-100 text-navy-800 flex items-center justify-center mx-auto">
+              <i data-lucide="lock" class="w-5 h-5"></i>
+            </div>
+            <p class="font-display font-bold text-sm text-navy-800">No Household Events Accessible in Current Role</p>
+            <p class="text-xs text-slate-600 max-w-md mx-auto">
+              ${state.currentRole === 'verified_provider'
+                ? 'Verified Providers cannot view or decrypt family calendars or caregiver tasks.'
+                : 'Caregiver access has been revoked or no tasks are currently shared with your role.'}
+            </p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      scheduleList.innerHTML = visibleEvents.map(ev => {
+        const scopeSelector = state.currentRole === 'family_admin'
+          ? `
+            <select onchange="updateEventScope('${ev.id}', this.value)" class="bg-white border border-slate-300 rounded-lg px-2 py-1 text-xs font-semibold text-navy-800 focus:outline-none focus:ring-2 focus:ring-sage-600 cursor-pointer">
+              <option value="caregiver_shared" ${ev.scope === 'caregiver_shared' ? 'selected' : ''}>Caregiver Shared</option>
+              <option value="household_only" ${ev.scope === 'household_only' ? 'selected' : ''}>Household Only</option>
+              <option value="private" ${ev.scope === 'private' ? 'selected' : ''}>Private (Admin)</option>
+            </select>
+          `
+          : renderScopeBadge(ev.scope);
+
+        return `
+          <div class="p-4 rounded-xl border border-slate-200 bg-sand-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold text-sage-700">${ev.day}</span>
+                <span class="text-slate-300">•</span>
+                <span class="text-xs text-slate-500">Assigned: <strong class="text-slate-700">${ev.assignee}</strong></span>
+              </div>
+              <h4 class="font-display font-bold text-sm text-navy-800">${ev.title}</h4>
+              <p class="text-xs text-slate-600 flex items-center gap-1">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-slate-400"></i>
+                <span>${ev.locationNote}</span>
+              </p>
+            </div>
+            <div class="flex items-center gap-2 self-start sm:self-center">
+              ${scopeSelector}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function updateEventScope(eventId, newScope) {
+      const ev = state.familyEvents.find(e => e.id === eventId);
+      if (!ev) return;
+      ev.scope = newScope;
+      renderFamilyHub();
+      showToast(`Updated visibility scope to "${newScope.replace('_', ' ')}".`, 'info');
+    }
+
+    function toggleCaregiverAccess() {
+      if (state.currentRole !== 'family_admin') return;
+      state.caregiverAccessActive = !state.caregiverAccessActive;
+      renderFamilyHub();
+      renderRoleBanner();
+      lucide.createIcons();
+      showToast(
+        state.caregiverAccessActive
+          ? 'Granted 14-day scoped access to Extended Caregiver.'
+          : 'Revoked Extended Caregiver access immediately.',
+        state.caregiverAccessActive ? 'success' : 'warning'
+      );
+    }
+
+    // -----------------------------------------------------------------------
+    // 8. TELEMETRY & TOAST HELPERS
+    // -----------------------------------------------------------------------
+    function updateTelemetryDisplay() {
+      document.getElementById('metricConnections').textContent = state.globalConnections.toLocaleString();
+      document.getElementById('metricTasks').textContent = state.globalTasksCompleted.toLocaleString();
+
+      const totalRes = state.resources.length;
+      const freshRes = state.resources.filter(r => !r.isStale).length;
+      const pct = Math.round((freshRes / totalRes) * 100);
+      document.getElementById('metricFreshness').textContent = `${pct}%`;
+
+      const subEl = document.getElementById('metricFreshnessSub');
+      if (pct === 100) {
+        subEl.className = 'text-xs text-emerald-700 font-medium mt-1';
+        subEl.textContent = '100% verified within 90-day SLA';
+      } else {
+        subEl.className = 'text-xs text-amber-700 font-medium mt-1';
+        subEl.textContent = `${totalRes - freshRes} listing awaiting 90-day audit`;
+      }
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-navy-800 text-white border-emerald-400',
+        warning: 'bg-amber-900 text-white border-amber-400',
+        info: 'bg-navy-800 text-white border-sky-400'
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border-l-4 shadow-lg text-xs font-medium flex items-center justify-between gap-3 transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.innerHTML = `<span>${message}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // -----------------------------------------------------------------------
+    // 9. INITIALIZATION
+    // -----------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      setLanguage('en');
+      renderRoleBanner();
+      switchTab('directory');
+      renderDirectory();
+      renderRelocation();
+      renderFamilyHub();
+      updateTelemetryDisplay();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
